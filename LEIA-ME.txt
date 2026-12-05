@@ -1,0 +1,46 @@
+GMODEIROS — TELA DE CARREGAMENTO (sem vídeo)
+
+Fundo do skyline borrado + logo "gmodeiros" grande no centro, animado.
+Sem trailer: o pacote agora é leve (~1 MB) e carrega na hora.
+
+ANIMAÇÕES
+- Entrada: cortina escura abre, o "g" gira e estoura na tela, "modeiros" sobe letra por letra com blur.
+- Logo flutuando devagar, com brilho azulado passando por cima a cada poucos segundos.
+- Glow pulsando atrás do logo e ondas (anéis) saindo do centro.
+- Fundo com zoom lento (Ken Burns), faixa de luz atravessando a tela e partículas subindo.
+- Frases alternando embaixo do logo.
+- Barra de progresso com brilho correndo; porcentagem "rola" até o valor real.
+- Ao conectar, a barra acende e o logo dá um flash.
+- Respeita "reduzir movimento" do sistema (desliga as animações).
+
+PRÉVIA NO COMPUTADOR
+Abra index.html no navegador. Fora do GMod ele simula um carregamento
+(config.js -> previewDemo). O "gm_construct" que aparece ali é só da simulação.
+No jogo, o mapa, o modo e o progresso são os reais do servidor: assim que o GMod
+chama qualquer callback, a simulação para sozinha.
+
+COLOCAR NO SERVIDOR
+1. Hospede esta pasta em um site estático público (GitHub Pages serve).
+   Mantenha a estrutura de pastas.
+2. No servidor, em garrysmod/cfg/autoexec.cfg:
+   sv_loadingurl "https://SEU-ENDERECO/index.html"
+3. Entre no servidor para validar dentro do GMod.
+
+Os jogadores não precisam instalar nada.
+
+PERSONALIZAR (js/config.js)
+- taglines: frases que alternam embaixo do logo
+- taglineSeconds: tempo de cada frase
+- particles: quantidade de partículas (0 desliga)
+- background: imagem de fundo
+- previewDemo: simulação no navegador (true/false)
+
+ATUALIZAR O REPOSITÓRIO (Git)
+O vídeo (media/trailer.webm) e images/trailer-poster.jpg não são mais usados.
+Para tirar do projeto:
+  git rm -r media images/trailer-poster.jpg backgrounds/images/gm_construct.jpg
+  git add -A
+  git commit -m "Tela sem video, logo animado"
+  git push
+Obs.: o vídeo de 47 MB continua no histórico do Git; se quiser limpar o
+repositório de vez, dá pra recriar o repo só com estes arquivos.

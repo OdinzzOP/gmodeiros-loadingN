@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Gmodeiros · Conectando</title>
+  <link rel="stylesheet" href="css/gmodeiros.css">
+  <script src="js/config.js"></script>
+  <script src="js/gmodeiros.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="tint" aria-hidden="true"></div>
+  <div class="sweep" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="top-info" id="top-info">
+    <div class="chip"><span class="chip-label">Mapa</span><span class="chip-value" id="map-name">Aguardando…</span></div>
+    <div class="chip-dot" aria-hidden="true"></div>
+    <div class="chip"><span class="chip-label">Modo</span><span class="chip-value" id="gamemode-name">Aguardando…</span></div>
+  </div>
+
+  <main class="stage">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="ring ring-a" aria-hidden="true"></div>
+    <div class="ring ring-b" aria-hidden="true"></div>
+
+    <h1 class="wordmark-wrap" aria-label="Gmodeiros">
+      <div class="float">
+        <div class="wordmark" aria-hidden="true">
+          <span class="g">g</span><span class="rest"><span style="--i:0">m</span><span style="--i:1">o</span><span style="--i:2">d</span><span style="--i:3">e</span><span style="--i:4">i</span><span style="--i:5">r</span><span style="--i:6">o</span><span style="--i:7">s</span></span>
+        </div>
+        <div class="wordmark shine" aria-hidden="true">
+          <span class="g">g</span><span class="rest"><span>m</span><span>o</span><span>d</span><span>e</span><span>i</span><span>r</span><span>o</span><span>s</span></span>
+        </div>
+      </div>
+    </h1>
+
+    <div class="tagline" aria-live="off">
+      <span class="tag-rule"></span>
+      <span class="tag-stack">
+        <span class="tag active">O melhor roleplay que existe!</span>
+        <span class="tag">Sua próxima sessão começa aqui.</span>
+        <span class="tag">Feito para jogar. Melhor com você.</span>
+      </span>
+      <span class="tag-rule"></span>
+    </div>
+  </main>
+
+  <footer class="loading-area" id="loading-area">
+    <div class="loading-heading">
+      <div class="loading-description"><span class="loading-spinner" aria-hidden="true"></span><span id="loading-status" role="status">Conectando ao servidor…</span></div>
+      <span class="loading-percent" id="loading-percent">—</span>
+    </div>
+    <div class="progress-track indeterminate" id="progress-track" role="progressbar" aria-label="Carregamento do servidor" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="loading-detail" id="loading-detail" hidden></div>
+  </footer>
+
+  <div class="curtain" aria-hidden="true"></div>
+</body>
+</html>

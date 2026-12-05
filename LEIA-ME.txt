@@ -28,12 +28,22 @@ COLOCAR NO SERVIDOR
 
 Os jogadores não precisam instalar nada.
 
+MÚSICA DE FUNDO
+Toca o arquivo media/musica.mp3 (Chain Gang Of 1974 - Sleepwalking) em loop.
+Botão no canto superior direito liga/desliga e mostra o nome da faixa.
+Volume = musicVolume x volume de música do jogador no GMod.
+Para trocar a música: substitua media/musica.mp3 (use .mp3 ou .ogg) e ajuste musicTitle.
+No navegador comum o som começa mudo (regra do navegador) e liga no primeiro clique.
+Atenção: música com direitos autorais em repositório público pode ser derrubada
+(DMCA) e levar o repositório junto.
+
 PERSONALIZAR (js/config.js)
 - taglines: frases que alternam embaixo do logo
 - taglineSeconds: tempo de cada frase
 - particles: quantidade de partículas (0 desliga)
 - background: imagem de fundo
 - previewDemo: simulação no navegador (true/false)
+- musicFile / musicTitle / musicVolume: arquivo, nome exibido e volume da música
 
 ATUALIZAR O REPOSITÓRIO (Git)
 O vídeo (media/trailer.webm) e images/trailer-poster.jpg não são mais usados.

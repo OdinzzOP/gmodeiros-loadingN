@@ -3,7 +3,7 @@
   var config = window.GMODEIROS_CONFIG || {};
   var state = { total: null, needed: null, progress: null, complete: false,
     status: "Conectando ao servidor…", filename: "", map: "", gamemode: "",
-    server: config.serverName || "Gmodeiros" };
+    server: config.serverName || "Gmodeiros", playerVolume: 1 };
   var ready = false;
   var inGame = /GMod\//i.test(navigator.userAgent);
   var shown = null;      // número exibido no percentual (animado)
@@ -78,11 +78,12 @@
   }
 
   /* ---------- Callbacks do Garry's Mod ---------- */
-  window.GameDetails = function (servername, serverurl, mapname, maxplayers, steamid, gamemode) {
+  window.GameDetails = function (servername, serverurl, mapname, maxplayers, steamid, gamemode, musicVolume) {
     realCall();
     state.server = config.serverName || servername || "Gmodeiros";
     state.map = mapname || "";
     state.gamemode = gamemode || "";
+    if (typeof musicVolume === "number" && isFinite(musicVolume)) { state.playerVolume = clamp(musicVolume, 0, 1); musicApply(); }
     render();
   };
   window.SetFilesTotal = function (total) {
@@ -252,11 +253,75 @@
     start();
   }
 
+  /* ---------- Música de fundo ---------- */
+  var music = { audio: null, muted: null, auto: false, playing: false, failed: false, title: "" };
+  var musicBtn = null;
+  function musicVol() {
+    var v = typeof config.musicVolume === "number" ? config.musicVolume : 0.35;
+    return clamp(v, 0, 1) * state.playerVolume;
+  }
+  function musicMuted() {
+    if (musicVol() === 0) return true;
+    return music.muted !== null ? music.muted : music.auto;
+  }
+  function musicRender() {
+    if (!musicBtn) return;
+    var m = musicMuted();
+    musicBtn.className = "music" + (music.playing && !m ? " playing" : "") + (m ? " muted" : "") + (music.failed ? " failed" : "");
+    musicBtn.setAttribute("aria-pressed", String(m));
+    text("music-title", music.failed ? "Música indisponível" : musicVol() === 0 ? "Música desativada no jogo" :
+      (m && music.auto && music.muted === null) ? "Toque para ativar o som" : (music.title || "Música de fundo"));
+  }
+  function musicApply() {
+    try {
+      var m = musicMuted(), v = musicVol();
+      if (music.audio) { music.audio.volume = v; music.audio.muted = m; }
+    } catch (e) {}
+    musicRender();
+  }
+  function musicStart() {
+    try {
+      if (music.audio) {
+        var p = music.audio.play();
+        if (p && p.catch) p.catch(function () { music.auto = true; musicApply(); music.audio.play().catch(musicFail); });
+      }
+    } catch (e) {}
+  }
+  function musicFail() {
+    music.failed = true;
+    musicRender();
+    window.setTimeout(function () { if (musicBtn) musicBtn.hidden = true; }, 6000);
+  }
+  function musicGesture() {
+    if (music.auto && music.muted === null) { music.auto = false; musicApply(); musicStart(); }
+  }
+  function initMusic() {
+    var file = config.musicFile;
+    musicBtn = el("music");
+    if (!musicBtn || !file) return;
+    musicBtn.hidden = false;
+    music.auto = !inGame; // navegador comum bloqueia som automático: começa mudo e liga no 1º clique
+    musicBtn.addEventListener("click", function () { music.muted = !musicMuted(); musicApply(); musicStart(); });
+    document.addEventListener("pointerdown", musicGesture);
+    document.addEventListener("keydown", musicGesture);
+    if (file) {
+      music.audio = new Audio(file);
+      music.audio.loop = true;
+      music.title = config.musicTitle || "";
+      music.audio.addEventListener("playing", function () { music.playing = true; musicRender(); });
+      music.audio.addEventListener("error", musicFail);
+      musicApply();
+      musicStart();
+      return;
+    }
+  }
+
   function init() {
     ready = true;
     if (config.background) document.querySelector(".backdrop").style.backgroundImage = 'url("' + String(config.background).replace(/["\\\n\r]/g, "") + '")';
     initTaglines();
     initParticles();
+    try { initMusic(); } catch (e) {}
     render();
     window.requestAnimationFrame(tickPercent);
     if (!inGame && config.previewDemo) window.setTimeout(runDemo, 3000);

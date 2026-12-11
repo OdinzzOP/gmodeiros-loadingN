@@ -30,10 +30,9 @@ Os jogadores não precisam instalar nada.
 
 MÚSICA DE FUNDO
 Toca o arquivo media/musica.mp3 (Chain Gang Of 1974 - Sleepwalking) em loop.
-Botão no canto superior direito liga/desliga e mostra o nome da faixa.
-Volume = musicVolume x volume de música do jogador no GMod.
-Para trocar a música: substitua media/musica.mp3 (use .mp3 ou .ogg) e ajuste musicTitle.
-No navegador comum o som começa mudo (regra do navegador) e liga no primeiro clique.
+Volume base de 17,5%, multiplicado pelo volume de música do jogador no GMod.
+Para trocar a música: substitua media/musica.mp3 (use .mp3 ou .ogg).
+A música começa automaticamente. Se o navegador bloquear o áudio, clique na página ou pressione uma tecla.
 Atenção: música com direitos autorais em repositório público pode ser derrubada
 (DMCA) e levar o repositório junto.
 
@@ -43,12 +42,12 @@ PERSONALIZAR (js/config.js)
 - particles: quantidade de partículas (0 desliga)
 - background: imagem de fundo
 - previewDemo: simulação no navegador (true/false)
-- musicFile / musicTitle / musicVolume: arquivo, nome exibido e volume da música
+- musicFile / musicVolume: arquivo e volume da música
 
 ATUALIZAR O REPOSITÓRIO (Git)
 O vídeo (media/trailer.webm) e images/trailer-poster.jpg não são mais usados.
 Para tirar do projeto:
-  git rm -r media images/trailer-poster.jpg backgrounds/images/gm_construct.jpg
+  git rm media/trailer.webm images/trailer-poster.jpg backgrounds/images/gm_construct.jpg
   git add -A
   git commit -m "Tela sem video, logo animado"
   git push

@@ -254,66 +254,33 @@
   }
 
   /* ---------- Música de fundo ---------- */
-  var music = { audio: null, muted: null, auto: false, playing: false, failed: false, title: "" };
-  var musicBtn = null;
-  function musicVol() {
-    var v = typeof config.musicVolume === "number" ? config.musicVolume : 0.35;
-    return clamp(v, 0, 1) * state.playerVolume;
-  }
-  function musicMuted() {
-    if (musicVol() === 0) return true;
-    return music.muted !== null ? music.muted : music.auto;
-  }
-  function musicRender() {
-    if (!musicBtn) return;
-    var m = musicMuted();
-    musicBtn.className = "music" + (music.playing && !m ? " playing" : "") + (m ? " muted" : "") + (music.failed ? " failed" : "");
-    musicBtn.setAttribute("aria-pressed", String(m));
-    text("music-title", music.failed ? "Música indisponível" : musicVol() === 0 ? "Música desativada no jogo" :
-      (m && music.auto && music.muted === null) ? "Toque para ativar o som" : (music.title || "Música de fundo"));
-  }
+  var audio;
   function musicApply() {
-    try {
-      var m = musicMuted(), v = musicVol();
-      if (music.audio) { music.audio.volume = v; music.audio.muted = m; }
-    } catch (e) {}
-    musicRender();
-  }
-  function musicStart() {
-    try {
-      if (music.audio) {
-        var p = music.audio.play();
-        if (p && p.catch) p.catch(function () { music.auto = true; musicApply(); music.audio.play().catch(musicFail); });
-      }
-    } catch (e) {}
-  }
-  function musicFail() {
-    music.failed = true;
-    musicRender();
-    window.setTimeout(function () { if (musicBtn) musicBtn.hidden = true; }, 6000);
-  }
-  function musicGesture() {
-    if (music.auto && music.muted === null) { music.auto = false; musicApply(); musicStart(); }
+    if (!audio) return;
+    var volume = typeof config.musicVolume === "number" ? config.musicVolume : 0.175;
+    audio.volume = clamp(volume, 0, 1) * state.playerVolume;
   }
   function initMusic() {
-    var file = config.musicFile;
-    musicBtn = el("music");
-    if (!musicBtn || !file) return;
-    musicBtn.hidden = false;
-    music.auto = !inGame; // navegador comum bloqueia som automático: começa mudo e liga no 1º clique
-    musicBtn.addEventListener("click", function () { music.muted = !musicMuted(); musicApply(); musicStart(); });
-    document.addEventListener("pointerdown", musicGesture);
-    document.addEventListener("keydown", musicGesture);
-    if (file) {
-      music.audio = new Audio(file);
-      music.audio.loop = true;
-      music.title = config.musicTitle || "";
-      music.audio.addEventListener("playing", function () { music.playing = true; musicRender(); });
-      music.audio.addEventListener("error", musicFail);
-      musicApply();
-      musicStart();
-      return;
+    if (!config.musicFile) return;
+    audio = new Audio(config.musicFile);
+    audio.loop = true;
+    musicApply();
+
+    function removeRetry() {
+      document.removeEventListener("click", play);
+      document.removeEventListener("keydown", play);
     }
+    function play() {
+      var started = audio.play();
+      if (started && started.catch) started.catch(function (error) {
+        if (error.name !== "NotAllowedError") removeRetry();
+      });
+    }
+    audio.addEventListener("playing", removeRetry);
+    audio.addEventListener("error", removeRetry);
+    document.addEventListener("click", play);
+    document.addEventListener("keydown", play);
+    play();
   }
 
   function init() {
